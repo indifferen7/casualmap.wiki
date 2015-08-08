@@ -34,68 +34,81 @@ All these arguments can naturally be combined, like so:
 
 The above command creates a map made up of rectangles only. It is only four by four tiles in size, and its areas are max two tiles wide and one to two tiles high. The result ends up in the file named foo.json.
 
-## Map Json format
-Let's have a look at a very small map to get an idea of how it is serialized:
+## So what does my map look like?
+When a map is generated and stored in a file - using the **-file** option - it is possible to view the map in a quite ugly Java FX sample application. If you generate a map with the following command: 
 
-{
-  "areas": [
-    {
-      "id": 0,
-      "tiles": [
-        {
-          "x": 2,
-          "y": 2
-        },
-        {
-          "x": 1,
-          "y": 2
-        },
-        {
-          "x": 2,
-          "y": 3
-        },
-        {
-          "x": 1,
-          "y": 3
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "tiles": [
-        {
-          "x": 0,
-          "y": 0
-        },
-        {
-          "x": 1,
-          "y": 1
-        },
-        {
-          "x": 0,
-          "y": 1
-        },
-        {
-          "x": 1,
-          "y": 0
-        }
-      ]
-    }
-  ],
-  "passages": [
-    {
-      "id": 0,
-      "tileOne": {
-        "x": 1,
-        "y": 2
-      },
-      "tileTwo": {
-        "x": 1,
-        "y": 1
-      }
-    }
-  ],
-  "width": 4,
-  "height": 4
-}
+	java -jar casualmap-generator/target/casualmap-console.jar -shapes rectangle -size 4 -areaWidth 2 -areaHeight 1,2 -file foo.json
+
+then you can view it in the Java FX application like so:
+
+	java -jar casualmap-javafxsample/target/casualmap-javafx.jar --file=foo.json
+
+As you can see, the option syntax is a bit differend from the console application that generate maps. Well, Java FX has its own way of dealing with options, and consistency was not a top priority for this little sample module. Anyway, when issuing the above command, a GUI is loaded with the map generated in the prior step. For me the output looked like this:
+
+![](https://dl.dropboxusercontent.com/u/404130/casualmap/small.png)
+
+## Map Json format
+This is how the map seen in the former section is represented in Json format.
+
+	{
+	  "areas": [
+	    {
+	      "id": 0,
+	      "tiles": [
+		{
+		  "x": 2,
+		  "y": 2
+		},
+		{
+		  "x": 1,
+		  "y": 2
+		},
+		{
+		  "x": 2,
+		  "y": 3
+		},
+		{
+		  "x": 1,
+		  "y": 3
+		}
+	      ]
+	    },
+	    {
+	      "id": 1,
+	      "tiles": [
+		{
+		  "x": 0,
+		  "y": 0
+		},
+		{
+		  "x": 1,
+		  "y": 1
+		},
+		{
+		  "x": 0,
+		  "y": 1
+		},
+		{
+		  "x": 1,
+		  "y": 0
+		}
+	      ]
+	    }
+	  ],
+	  "passages": [
+	    {
+	      "id": 0,
+	      "tileOne": {
+		"x": 1,
+		"y": 2
+	      },
+	      "tileTwo": {
+		"x": 1,
+		"y": 1
+	      }
+	    }
+	  ],
+	  "width": 4,
+	  "height": 4
+	}
 
