@@ -120,5 +120,13 @@ Areas are made up of two things: an id and an array of tiles. The id is a unique
 
 Passages are made up of three things: an id, and two tiles. The id is a unique identifier for a particular passage within the map, i.e. it is unique only within the context of the map. The tileOne and tileTwo keys capture the two tiles that form the passage. These will always belong to different areas lined up against each other.
 
+## FAQ (not really asked, but anyway)
+
 ### Why does areas and passages have identities?
 Well, to be honest, maps generated with casualmap is not very useful without some complementary code. The idea behind identities is to allow for areas and passages to be "decorated" in a sense. Perhaps passage with identity = 12 should be locked? Or trapped? With identities we at least have a way to reference a particular passage or area.
+
+### I want to code my gaming client using Java
+Great! The casualmap project comes with a nice little API module called casualmap-api. Include it as a dependency to your code to get some nice utilities when working with maps. Also, if your client has decent computing power, you can user casualmap-generator to generate maps directly in the client.
+
+### I want do code my gaming client using not Java
+Okay, no problem! The maps area serialized as Json so it should be no problem to get a hold of at least pre-generated maps. Generate a few maps using Java, save them for later in a file or in a database, and use them in your application. Another idea would be to set up a Java web service that the client can call to get a hold of generated maps. Naturally, you cannot use the fancy functions in casualmap-api in your client if it's not Java, but a similar API should not be that difficult to construct in other languages. Just check the source code in casualmap-api and be inspired.
