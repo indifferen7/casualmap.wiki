@@ -9,7 +9,7 @@ From the root directory, issue the following command to generate a map with defa
 
 	java -jar casualmap-generator/target/casualmap-console.jar
 
-This should result in a Json object outputted directly in the terminal. While this is cool and all we most probably want to have a say about how the map turns out. For this purpose there are quite a lot of options that can be passed with the command - see the table below.
+This should result in a Json object outputted directly in the terminal. While this is cool and all we most probably want to have a say about how the map turns out. For this purpose there are quite a lot of options that can be passed with the command. Let's walk through them one by one.
 
 **-file name** outputs the Json object to the file with the specified name, e.g:
 
@@ -53,7 +53,7 @@ As you can see, the option syntax is a bit different from the console applicatio
 As you can see the map is really small, only four by four tiles wide, and contain only two areas connected with a passage. In this application, areas are coloured green and passages between them are marked with a red line.
 
 ## Map Json format
-This is how the map seen in the former section is represented in Json format. The Json object is made up of four parts: areas, passages, width and height. The two latter define the size of the map, i.e. the width and height of the map. The maximum number of tiles in a map is width * height. In our example, only eight tiles have been allocated by the 16 tile spaces available.
+A Json serialized map is made up of four parts: areas, passages, width and height. The two latter define the size of the map in tiles. The maximum number of tiles that can be allocated in areas is width * height. E.g., in a square map with width and height set to 4, the maximum number of tiles is 4 * 4 = 16. An example of a map with those dimensions can be seen in the former section. As seen in the screen shot, only 8 tiles are allocated in areas. Let's have a look at the Json structure for this particular map to make things a bit more concrete.
 
 	{
 	  "areas": [
@@ -117,3 +117,6 @@ This is how the map seen in the former section is represented in Json format. Th
 	  "height": 4
 	}
 
+Areas are made up of two things: an id and an array of tiles. The id is a unique identifier for a particular area within the map, i.e. it is unique only within the context of the map. The tiles array contain all tiles that forms the current area, and the location of each tile is represented by a point (x,y) in the map.
+
+Passages are made up of three things: an id, and two tiles. The id is a unique identifier for a particular passage within the map, i.e. it is unique only within the context of the map. The tileOne and tileTwo keys captures the two tiles that form the passage. These will always belong to different areas and lined up against each other.
