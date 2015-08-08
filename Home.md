@@ -120,3 +120,6 @@ A Json serialized map is made up of four parts: areas, passages, width and heigh
 Areas are made up of two things: an id and an array of tiles. The id is a unique identifier for a particular area within the map, i.e. it is unique only within the context of the map. The tiles array contain all tiles that forms the current area, and the location of each tile is represented by a point (x,y) in the map.
 
 Passages are made up of three things: an id, and two tiles. The id is a unique identifier for a particular passage within the map, i.e. it is unique only within the context of the map. The tileOne and tileTwo keys captures the two tiles that form the passage. These will always belong to different areas and lined up against each other.
+
+### Why does areas and passages have identities?
+Well, to be honest, maps generated with casualmap is not very useful without some complementary code. The idea behind identities is to allow for areas and passages to be "decorated" in a sense. Perhaps passage with the identity 12 should be locked? Or trapped? With the identities we at least have a way to reference a particular passage or area.
