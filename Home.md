@@ -1,5 +1,8 @@
 # How to use this thingie
 Here we have some not very thorough documentation..
+## Requirements
+* Java 8
+* Maven 3
 
 ## Generating maps from console
 From the root directory, issue the following command to generate a map with default arguments:
@@ -43,12 +46,14 @@ then you can view it in the Java FX application like so:
 
 	java -jar casualmap-javafxsample/target/casualmap-javafx.jar --file=foo.json
 
-As you can see, the option syntax is a bit differend from the console application that generate maps. Well, Java FX has its own way of dealing with options, and consistency was not a top priority for this little sample module. Anyway, when issuing the above command, a GUI is loaded with the map generated in the prior step. For me the output looked like this:
+As you can see, the option syntax is a bit different from the console application that generate maps. Well, Java FX has its own way of dealing with options, and consistency was not a top priority for this little sample module. Anyway, when issuing the above command, a GUI is loaded with the map generated in the prior step. For me the output looked like this:
 
 ![](https://dl.dropboxusercontent.com/u/404130/casualmap/small.png)
 
+As you can see the map is really small, only four by four tiles wide, and contain only two areas connected with a passage. In this application, areas are coloured green and passages between them are marked with a red line.
+
 ## Map Json format
-This is how the map seen in the former section is represented in Json format.
+This is how the map seen in the former section is represented in Json format. The Json object is made up of four parts: areas, passages, width and height. The two latter define the size of the map, i.e. the width and height of the map. The maximum number of tiles in a map is width * height. In our example, only eight tiles have been allocated by the 16 tile spaces available.
 
 	{
 	  "areas": [
