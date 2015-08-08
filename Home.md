@@ -1,4 +1,7 @@
-# Generating maps from console
+# How to use this thingie
+Here we have some not very thorough documentation..
+
+## Generating maps from console
 From the root directory, issue the following command to generate a map with default arguments:
 
 *java -jar casualmap-generator/target/casualmap-console.jar*
@@ -25,4 +28,74 @@ This should result in a Json object outputted directly in the terminal. While th
 
 *java -jar casualmap-generator/target/casualmap-console.jar -shapes RECTANGLE*
 
+All these arguments can naturally be combined, like so:
+
+*java -jar casualmap-generator/target/casualmap-console.jar -shapes rectangle -size 4 -areaWidth 2 -areaHeight 1,2 -file foo.json*
+
+The above command creates a map made up of rectangles only. It is only four by four tiles in size, and its areas are max two tiles wide and one to two tiles high. The result ends up in the file named foo.json.
+
+## Map Json format
+Let's have a look at a very small map to get an idea of how it is serialized:
+
+{
+  "areas": [
+    {
+      "id": 0,
+      "tiles": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": 0,
+      "tileOne": {
+        "x": 1,
+        "y": 2
+      },
+      "tileTwo": {
+        "x": 1,
+        "y": 1
+      }
+    }
+  ],
+  "width": 4,
+  "height": 4
+}
 
