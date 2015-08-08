@@ -1,5 +1,4 @@
 # How to use this thingie
-Here we have some not very thorough documentation..
 ## Requirements
 * Java 8
 * Maven 3
