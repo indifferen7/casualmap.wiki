@@ -35,6 +35,10 @@ This should result in a Json object outputted directly in the terminal. While th
 
 	java -jar casualmap-generator/target/casualmap-console.jar -shapes RECTANGLE
 
+**-density value** sets the desired density of tiles that should be allocated in areas. The density is represented by a decimal value ranging between 0 and 1, e.g.:
+
+	java -jar casualmap-generator/target/casualmap-console.jar -density 0.2
+
 All these arguments can naturally be combined, like so:
 
 	java -jar casualmap-generator/target/casualmap-console.jar -shapes rectangle -size 4 -areaWidth 2 -areaHeight 1,2 -file foo.json
@@ -129,6 +133,9 @@ Passages are made up of three things: an id, and two tiles. The id is a unique i
 
 ### Why does areas and passages have identities?
 Well, to be honest, maps generated with casualmap is not very useful without some complementary code. The idea behind identities is to allow for areas and passages to be "decorated" in a sense. Perhaps passage with identity = 12 should be locked? Or trapped? With identities we at least have a way to reference a particular passage or area.
+
+### The map density did not turn out as I wanted..
+When you specify the tile density for your map you are actually specifying the *desired* tile density. Under the hood, the map generator will generate areas until the desired tile density has been reached *or* if it cannot place any more areas in the map. The latter case will probably happen if you set the density too high, e.g. a density of 1 will most probably never be reached before the number of attempts the generator has runs out (the value 1 means that *all* tiles should be allocated in areas). The actual density is available in the resulting map, so it is up to you do decide if the value is acceptable or not. If not, try adjusting the density to something more reasonable or try again. Please note that the desired tile density will almost always be surpassed; an area usually consists of several tiles and the generator will stop generating areas once the tile density is equal to *or surpasses* the desired density value.
 
 ### I want to code my gaming client using Java
 Great! The casualmap project comes with a nice little API module called casualmap-api. Include it as a dependency to your code to get some nice utilities when working with maps. Also, if your client has decent computing power, you can user casualmap-generator to generate maps directly in the client.
