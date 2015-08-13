@@ -61,7 +61,7 @@ As you can see, the option syntax is a bit different from the console applicatio
 As you can see the map is really small, only four by four tiles wide, and contain only two areas connected with a passage. In this application, areas are coloured green and passages between them are marked with a red line.
 
 ## Map Json format
-A Json serialized map is made up of four parts: areas, passages, width and height. The two latter define the size of the map in tiles. The maximum number of tiles that can be allocated in areas is width * height. E.g., in a square map with width and height set to 4, the maximum number of tiles is 4 * 4 = 16. An example of a map with those dimensions can be seen in the former section. As seen in the screen shot, only 8 tiles are allocated in areas. Let's have a look at the Json structure for this particular map to make things a bit more concrete.
+A Json serialized map is made up of five parts: areas, passages, tileDensity, width and height. The two latter define the size of the map in tiles. The maximum number of tiles that can be allocated in areas is width * height. E.g., in a square map with width and height set to 4, the maximum number of tiles is 4 * 4 = 16. An example of a map with those dimensions can be seen in the former section. As seen in the screen shot, only 8 tiles are allocated in areas. The tileDensity is therefore 8 / 16 = 0.5. Let's have a look at the Json structure for this particular map to make things a bit more concrete.
 
 	{
 	  "areas": [
