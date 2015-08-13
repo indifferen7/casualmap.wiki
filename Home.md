@@ -122,7 +122,8 @@ A Json serialized map is made up of four parts: areas, passages, width and heigh
 	    }
 	  ],
 	  "width": 4,
-	  "height": 4
+	  "height": 4,
+	  "tileDensity": 0.5
 	}
 
 Areas are made up of two things: an id and an array of tiles. The id is a unique identifier for a particular area within the map, i.e. it is unique only within the context of the map. The tiles array contain all tiles that forms the current area, and the location of each tile is represented by a point (x,y) in the map.
